@@ -1,0 +1,28 @@
+DEPARTMENT_ID,DEPARTMENT_NAME,MANAGER_ID,LOCATION_ID
+10,Administration,200,1700
+20,Marketing,201,1800
+30,Purchasing,114,1700
+40,Human Resources,203,2400
+50,Shipping,121,1500
+60,IT,103,1400
+70,Public Relations,204,2700
+80,Sales,145,2500
+90,Executive,100,1700
+100,Finance,108,1700
+110,Accounting,205,1700
+120,Treasury,1157,1700
+130,Corporate Tax,1158,1700
+140,Control And Credit,1159,1700
+150,Shareholder Services,1160,1700
+160,Benefits,1161,1700
+170,Manufacturing,1162,1700
+180,Construction,1163,1700
+190,Contracting,1164,1700
+200,Operations,1165,1700
+210,IT Support,1166,1700
+220,NOC,1167,1700
+230,IT Helpdesk,1168,1700
+240,Government Sales,1169,1700
+250,Retail Sales,1170,1700
+260,Recruiting,1171,1700
+270,Payroll,1172,1700
