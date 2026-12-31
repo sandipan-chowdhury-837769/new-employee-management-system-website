@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StaffFlow — Employee Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Fixed Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">StaffFlow</div>
+            <ul class="nav-links">
+                <li><a href="#overview">Overview</a></li>
+                <li><a href="#directory">Directory</a></li>
+                <li><a href="#departments">Departments</a></li>
+                <li><a href="#manage">Manage</a></li>
+            </ul>
+            <a href="#manage" class="nav-cta" id="nav-add-btn">+ Add Employee</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-section">
+        <div class="hero-content">
+            <h1>Manage Your Team With Clarity</h1>
+            <p>Track employees, organize departments, filter records instantly, and keep your entire workforce aligned in one clean dashboard.</p>
+            <a href="#directory" class="primary-btn">View Employee Directory</a>
+        </div>
+    </header>
+
+    <!-- Overview Metrics Section -->
+    <section id="overview" class="features-section">
+        <div class="container">
+            <h2>Workforce Overview</h2>
+            <div class="card-grid">
+                <div class="feature-card">
+                    <div class="icon">👥</div>
+                    <h3 id="stat-total">0</h3>
+                    <p>Total Employees</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">✅</div>
+                    <h3 id="stat-active">0</h3>
+                    <p>Active Staff</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🏢</div>
+                    <h3 id="stat-depts">0</h3>
+                    <p>Departments</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🏖️</div>
+                    <h3 id="stat-leave">0</h3>
+                    <p>On Leave</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Employee Directory Section -->
+    <section id="directory" class="testimonials-section">
+        <div class="container">
+            <h2>Employee Directory</h2>
+
+            <div class="toolbar">
+                <input type="text" id="search-input" placeholder="Search by name, role, or email..." aria-label="Search employees">
+                <select id="dept-filter" aria-label="Filter by department">
+                    <option value="All">All Departments</option>
+                    <option value="Engineering">Engineering</option>
+                    <option value="Design">Design</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="HR">HR</option>
+                    <option value="Finance">Finance</option>
+                </select>
+                <select id="status-filter" aria-label="Filter by status">
+                    <option value="All">All Statuses</option>
+                    <option value="On-site">On-site</option>
+                    <option value="Hybrid">Hybrid</option>
+                    <option value="Remote">Remote</option>
+                    <option value="On Leave">On Leave</option>
+                </select>
+            </div>
+
+            <div class="table-wrapper">
+                <table class="emp-table">
+                    <thead>
+                        <tr>
+                            <th>Employee</th>
+                            <th>Role</th>
+                            <th>Department</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="employee-tbody">
+                        <!-- Populated by app.js -->
+                    </tbody>
+                </table>
+                <div id="empty-state" class="empty-state" style="display: none;">
+                    No employees match your current search or filter.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Departments Section -->
+    <section id="departments" class="features-section">
+        <div class="container">
+            <h2>Departments</h2>
+            <div class="card-grid" id="departments-grid">
+                <!-- Populated dynamically by app.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Add / Edit & Announcements Section -->
+    <section id="manage" class="interactions-section">
+        <div class="container">
+            <div class="interactions-grid">
+                <!-- Employee Form -->
+                <div class="form-card">
+                    <h2 id="form-title">Add New Employee</h2>
+                    <p>Fill out the details below to add or update a team member record.</p>
+                    <form id="employee-form">
+                        <input type="hidden" id="emp-id">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="emp-name">Full Name</label>
+                                <input type="text" id="emp-name" required placeholder="e.g. Aarav Sharma">
+                            </div>
+                            <div class="form-group">
+                                <label for="emp-role">Job Title</label>
+                                <input type="text" id="emp-role" required placeholder="e.g. Software Engineer">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="emp-dept">Department</label>
+                                <select id="emp-dept" required>
+                                    <option value="Engineering">Engineering</option>
+                                    <option value="Design">Design</option>
+                                    <option value="Marketing">Marketing</option>
+                                    <option value="HR">HR</option>
+                                    <option value="Finance">Finance</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="emp-status">Status</label>
+                                <select id="emp-status" required>
+                                    <option value="On-site">On-site</option>
+                                    <option value="Hybrid">Hybrid</option>
+                                    <option value="Remote">Remote</option>
+                                    <option value="On Leave">On Leave</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="emp-email">Work Email</label>
+                            <input type="email" id="emp-email" required placeholder="name@company.com">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="primary-btn submit-btn" id="form-submit-btn">Add Employee</button>
+                            <button type="button" class="primary-btn secondary-btn submit-btn" id="form-cancel-btn" style="display: none;">Cancel Edit</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Team Announcements -->
+                <div class="form-card">
+                    <h2>Quick Announcement</h2>
+                    <p>Post a brief update or notice for the team board.</p>
+                    <form id="announcement-form">
+                        <div class="form-group">
+                            <label for="ann-title">Title</label>
+                            <input type="text" id="ann-title" required placeholder="e.g. Q1 All-Hands Meeting">
+                        </div>
+                        <div class="form-group">
+                            <label for="ann-body">Message</label>
+                            <textarea id="ann-body" rows="3" required placeholder="Write your announcement..."></textarea>
+                        </div>
+                        <button type="submit" class="primary-btn secondary-btn submit-btn">Post Update</button>
+                    </form>
+
+                    <div id="announcements-list" class="announcements-list">
+                        <!-- Populated by app.js -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter / Updates Section -->
+    <section class="subscribe-section">
+        <div class="container">
+            <h2>Stay Updated With HR Digest</h2>
+            <p style="margin-bottom: 25px; color: var(--text-light);">Get weekly workforce summaries delivered to your inbox.</p>
+            <form class="subscribe-form" id="subscribe-form">
+                <label for="sub-email" class="sr-only">Email address</label>
+                <input type="email" id="sub-email" required placeholder="Enter your work email">
+                <button type="submit" class="primary-btn">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 StaffFlow Employee Management System. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
