@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Departments — StaffFlow</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Fixed Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo" style="text-decoration:none;">StaffFlow</a>
+            <ul class="nav-links">
+                <li><a href="overview.html">Overview</a></li>
+                <li><a href="directory.html">Directory</a></li>
+                <li><a href="departments.html" class="active">Departments</a></li>
+                <li><a href="manage.html">Manage</a></li>
+                <li><a href="announcement.html">Announcements</a></li>
+            </ul>
+            <a href="manage.html" class="nav-cta" id="nav-add-btn">+ Add Employee</a>
+        </div>
+    </nav>
+
+    <!-- Departments Section -->
+    <section id="departments" class="features-section" style="min-height: calc(100vh - 200px);">
+        <div class="container">
+            <h2>Departments</h2>
+            <div class="card-grid" id="departments-grid">
+                <!-- Populated dynamically by app.js -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2027 StaffFlow Employee Management System. All rights reserved.</p>
+            <p class="dev-credit">
+                Developed by <a href="https://your-portfolio-link.com" target="_blank" rel="noopener noreferrer">Sandipan Chowdhury</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>

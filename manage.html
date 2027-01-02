@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Employees — StaffFlow</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Fixed Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo" style="text-decoration:none;">StaffFlow</a>
+            <ul class="nav-links">
+                <li><a href="overview.html">Overview</a></li>
+                <li><a href="directory.html">Directory</a></li>
+                <li><a href="departments.html">Departments</a></li>
+                <li><a href="manage.html" class="active">Manage</a></li>
+                <li><a href="announcement.html">Announcements</a></li>
+            </ul>
+            <a href="manage.html" class="nav-cta" id="nav-add-btn">+ Add Employee</a>
+        </div>
+    </nav>
+
+    <!-- Add / Edit Employee Section -->
+    <section id="manage" class="interactions-section" style="min-height: calc(100vh - 200px);">
+        <div class="container" style="max-width: 780px;">
+            <div class="form-card">
+                <h2 id="form-title">Add New Employee</h2>
+                <p>Fill out the details below to add or update a team member record.</p>
+                <form id="employee-form">
+                    <input type="hidden" id="emp-id">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="emp-name">Full Name</label>
+                            <input type="text" id="emp-name" required placeholder="e.g. Aarav Sharma">
+                        </div>
+                        <div class="form-group">
+                            <label for="emp-role">Job Title</label>
+                            <input type="text" id="emp-role" required placeholder="e.g. Software Engineer">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="emp-dept">Department</label>
+                            <select id="emp-dept" required>
+                                <option value="Engineering">Engineering</option>
+                                <option value="Design">Design</option>
+                                <option value="Marketing">Marketing</option>
+                                <option value="HR">HR</option>
+                                <option value="Finance">Finance</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="emp-status">Status</label>
+                            <select id="emp-status" required>
+                                <option value="On-site">On-site</option>
+                                <option value="Hybrid">Hybrid</option>
+                                <option value="Remote">Remote</option>
+                                <option value="On Leave">On Leave</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="emp-email">Work Email</label>
+                        <input type="email" id="emp-email" required placeholder="name@company.com">
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="primary-btn submit-btn" id="form-submit-btn">Add Employee</button>
+                        <button type="button" class="primary-btn secondary-btn submit-btn" id="form-cancel-btn" style="display: none;">Cancel Edit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2027 StaffFlow Employee Management System. All rights reserved.</p>
+            <p class="dev-credit">
+                Developed by <a href="https://your-portfolio-link.com" target="_blank" rel="noopener noreferrer">Sandipan Chowdhury</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
